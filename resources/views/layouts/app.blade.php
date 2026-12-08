@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -19,6 +20,8 @@
     </main>
 
     @include('partials.footer')
+
+    @stack('scripts')
 
 </body>
 </html>

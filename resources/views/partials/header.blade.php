@@ -1,10 +1,11 @@
+
 <header>
     <nav class="navbar navbar-expand-lg navbar-dark shadow-sm"
          style="background-color: #176B45; min-height: 75px;">
 
         <div class="container-fluid px-4 px-lg-5">
 
-            {{-- Logo dan nama Bento Kopi --}}
+            {{-- Logo Bento Kopi --}}
             <a class="navbar-brand d-flex align-items-center gap-2 me-auto"
                href="{{ route('home') }}">
 
@@ -23,7 +24,7 @@
 
             </a>
 
-            {{-- Tombol menu untuk layar HP --}}
+            {{-- Tombol navigasi HP --}}
             <button class="navbar-toggler" type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#navbarBento"
@@ -35,6 +36,7 @@
 
             {{-- Navigasi --}}
             <div class="collapse navbar-collapse" id="navbarBento">
+
                 <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3 py-2 py-lg-0">
 
                     <a class="nav-link text-white fw-medium"
@@ -55,6 +57,16 @@
                     <a class="nav-link text-white fw-medium"
                        href="{{ route('contact') }}">
                         Contact
+                    </a>
+
+                    <a class="nav-link text-white fw-medium"
+                       href="{{ url('artikel') }}">
+                        Artikel
+                    </a>
+
+                     <a class="nav-link text-white fw-medium"
+                       href="{{ route('admin.menus.index') }}">
+                        Admin
                     </a>
 
                 </div>

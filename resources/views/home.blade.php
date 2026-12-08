@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Home')
@@ -81,7 +82,6 @@
             <div class="rounded-4 overflow-hidden shadow-sm bg-white"
                  style="min-height: 320px;">
 
-                {{-- Ganti nama file jika foto sudah tersedia --}}
                 <img
                     src="{{ asset('images/home-img.jpg') }}"
                     alt="Suasana Bento Kopi"
@@ -105,6 +105,53 @@
 
     </div>
 </section>
+
+
+{{-- JAM OPERASIONAL --}}
+<section class="mb-5">
+
+    <div class="d-flex flex-wrap align-items-center
+                justify-content-between gap-3 rounded-4 p-4"
+         style="background-color: #F4F8F3;">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="d-flex align-items-center
+                        justify-content-center rounded-circle"
+                 style="width: 48px; height: 48px;
+                        background-color: #E8F2E8;
+                        font-size: 22px;">
+                🕒
+            </div>
+
+            <div>
+                <h6 class="fw-bold mb-1"
+                    style="color: #203D2D;">
+                    Jam Operasional
+                </h6>
+
+                <small class="text-secondary">
+                    Senin - Minggu
+                </small>
+            </div>
+
+        </div>
+
+        <div class="text-md-end">
+            <h5 class="fw-bold mb-1"
+                style="color: #176B45;">
+                08.00 - 00.00 WIB
+            </h5>
+
+            <small class="text-secondary">
+                Buka setiap hari
+            </small>
+        </div>
+
+    </div>
+
+</section>
+
 
 {{-- BAGIAN KEUNGGULAN --}}
 <section class="py-4 mb-4">
@@ -188,6 +235,134 @@
                 </p>
             </div>
         </div>
+
+    </div>
+
+</section>
+
+{{-- ARTIKEL TERBARU --}}
+<section class="py-5 mb-4">
+
+    <div class="d-flex justify-content-between align-items-end
+                flex-wrap gap-3 mb-4">
+
+        <div>
+            <span class="text-uppercase fw-semibold"
+                  style="font-size: 12px; letter-spacing: 3px;
+                         color: #176B45;">
+                Latest Articles
+            </span>
+
+            <h2 class="fw-bold mt-2 mb-2"
+                style="color: #203D2D;">
+                Cerita Terbaru Bento Kopi
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Temukan informasi, cerita, dan kabar terbaru dari Bento Kopi.
+            </p>
+        </div>
+
+        <a href="{{ route('artikels.index') }}"
+           class="btn rounded-pill px-4 fw-semibold"
+           style="color: #176B45; border: 1px solid #176B45;">
+            Lihat Semua Artikel →
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        @forelse($artikels as $artikel)
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card h-100 border-0 rounded-4 shadow-sm overflow-hidden">
+
+                    {{-- GAMBAR ARTIKEL --}}
+                    @if($artikel->gambar &&
+                        file_exists(public_path('images/' . $artikel->gambar)))
+
+                        <img
+                            src="{{ asset('images/' . $artikel->gambar) }}"
+                            alt="{{ $artikel->judul }}"
+                            class="w-100"
+                            style="height: 220px; object-fit: cover;">
+
+                    @else
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center"
+                             style="height: 220px;
+                                    background-color: #E8F2E8;
+                                    color: #176B45;
+                                    font-size: 45px;">
+                            ☕
+                        </div>
+
+                    @endif
+
+                    <div class="card-body p-4 d-flex flex-column">
+
+                        {{-- KATEGORI --}}
+                        @if($artikel->kategori)
+                            <span class="badge rounded-pill align-self-start
+                                         px-3 py-2 mb-3"
+                                  style="background-color: #E8F2E8;
+                                         color: #176B45;">
+                                {{ $artikel->kategori }}
+                            </span>
+                        @endif
+
+                        {{-- JUDUL --}}
+                        <h5 class="fw-bold mb-3"
+                            style="color: #203D2D;">
+                            {{ $artikel->judul }}
+                        </h5>
+
+                        {{-- RINGKASAN --}}
+                        <p class="text-secondary mb-4">
+                            {{ \Illuminate\Support\Str::limit(
+                                strip_tags($artikel->isi), 110
+                            ) }}
+                        </p>
+
+                        {{-- TOMBOL DETAIL --}}
+                        <div class="mt-auto">
+
+                            <a href="{{ route('artikels.show', $artikel->slug) }}"
+                               class="text-decoration-none fw-semibold"
+                               style="color: #176B45;">
+                                Baca Selengkapnya →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        @empty
+
+            <div class="col-12">
+                <div class="text-center rounded-4 p-5"
+                     style="background-color: #F4F8F3;">
+
+                    <h5 class="fw-bold"
+                        style="color: #203D2D;">
+                        Belum Ada Artikel
+                    </h5>
+
+                    <p class="text-secondary mb-0">
+                        Artikel terbaru Bento Kopi akan ditampilkan di sini.
+                    </p>
+
+                </div>
+            </div>
+
+        @endforelse
 
     </div>
 
